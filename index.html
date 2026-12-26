@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Meen</title>
+<style>
+  body { margin:0; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+         background:linear-gradient(160deg,#2b1055,#7597de); color:#fff; font-family:system-ui,sans-serif; text-align:center; overflow:hidden; }
+  h1 { font-size:clamp(2rem,9vw,4rem); margin:0 16px 70px; text-shadow:0 4px 12px #0006; }
+  .cake { position:relative; width:220px; height:120px; background:#ff8fab; border-radius:16px 16px 8px 8px; }
+  .cake::before { content:""; position:absolute; top:0; left:0; right:0; height:34px; background:#fff0f3; border-radius:16px; }
+  .candle { position:absolute; left:104px; bottom:120px; width:12px; height:46px; background:#ffd166; border-radius:4px; }
+  .flame { position:absolute; left:-3px; top:-27px; width:18px; height:26px; background:#ffb703; border-radius:50% 50% 45% 45%;
+           box-shadow:0 0 24px 8px #ffb70399; animation:flicker .25s infinite alternate; }
+  @keyframes flicker { to { transform:scale(.88,1.1) rotate(3deg); } }
+  .off .flame { display:none; }
+  button { margin-top:36px; padding:14px 30px; font-size:1.1rem; border:0; border-radius:99px; background:#fff; color:#5a189a; cursor:pointer; }
+  #msg { min-height:4.5em; font-size:1.2rem; line-height:1.6; padding:0 20px; }
+  .confetti { position:fixed; top:-12px; width:9px; height:14px; animation:fall linear forwards; pointer-events:none; }
+  @keyframes fall { to { transform:translateY(110vh) rotate(720deg); } }
+</style>
+</head>
+<body>
+  <h1>🎉 Happy Birthday<br>Meen 🎂</h1>
+  <div class="cake" id="cake"><div class="candle"><div class="flame"></div></div></div>
+  <button id="btn">เป่าเทียน 🕯️</button>
+  <p id="msg">อธิษฐานก่อน แล้วกดเป่าเทียนนะ</p>
+
+<script>
+  const colors = ['#ff595e','#ffca3a','#8ac926','#4cc9f0','#f72585'];
+  function confetti() {
+    for (let i = 0; i < 150; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.background = colors[i % colors.length];
+      c.style.animationDuration = 2 + Math.random() * 3 + 's';
+      c.style.animationDelay = Math.random() + 's';
+      document.body.appendChild(c);
+      c.addEventListener('animationend', () => c.remove());
+    }
+  }
+  const cake = document.getElementById('cake');
+  const btn = document.getElementById('btn');
+  const msg = document.getElementById('msg');
+  btn.onclick = () => {
+    const blown = cake.classList.toggle('off');
+    msg.innerHTML = blown
+      ? 'สุขสันต์วันเกิดนะ Meen 💖<br>ขอให้มีความสุขมาก ๆ สุขภาพแข็งแรง สมหวังทุกอย่างเลย'
+      : 'อธิษฐานก่อน แล้วกดเป่าเทียนนะ';
+    btn.textContent = blown ? 'จุดเทียนอีกครั้ง 🔥' : 'เป่าเทียน 🕯️';
+    if (blown) confetti();
+  };
+</script>
+</body>
+</html>
